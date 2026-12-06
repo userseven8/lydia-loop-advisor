@@ -322,9 +322,9 @@
           </div>
         </div>
         <div class="flex items-center gap-2 text-[11px] text-slate-400 font-mono">
-          <span>Profile Synced: Dec 06, 15:45</span>
+          <span>Profile Synced: Dec 06, 16:30</span>
           <span>•</span>
-          <span>Updated: Dec 06, 2026 • 15:42 EET</span>
+          <span>Updated: Dec 06, 2026 • 16:27 EET</span>
         </div>
       </div>
     </div>
@@ -339,7 +339,7 @@
           <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-600 shadow-2xs" title="Today / Last 24 Hours">24h: 82.4%</span>
         </div>
         <div class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono mt-0.5">82.2%</div>
-        <div class="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">19h 44m/day • 45d Consensus</div>
+        <div class="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">19h 43m/day • 45d Consensus</div>
       </div>
 
       <!-- GMI (Glucose Management Indicator) -->
@@ -446,7 +446,7 @@
           </div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">70–180 mg/dL</div>
           <div class="text-xl font-extrabold text-emerald-700 dark:text-emerald-300 font-mono">82.2%</div>
-          <div class="text-[11px] font-mono text-slate-700 dark:text-emerald-100 font-semibold">19h 44m/day</div>
+          <div class="text-[11px] font-mono text-slate-700 dark:text-emerald-100 font-semibold">19h 43m/day</div>
           <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono pt-1 border-t border-emerald-200 dark:border-emerald-700/60 flex justify-between">
             <span>Goal: &gt;70%</span>
             <span class="text-emerald-700 dark:text-emerald-300 font-bold">✓ Met (+12.2%)</span>
@@ -778,7 +778,7 @@
         <div class="text-[11px] font-semibold text-purple-900/80 font-sans">Daytime (Lunch & Snack)</div>
         <div class="text-[10px] text-slate-400 font-mono">[12:00 – 17:00)</div>
       </td>
-      <td class="py-2.5 px-4 font-mono text-xs whitespace-nowrap"><span class="text-slate-400 line-through">1:8.0 g/U</span></td>
+      <td class="py-2.5 px-4 font-mono text-xs whitespace-nowrap"><span class="text-slate-400 line-through">1:10.0 g/U</span></td>
       <td class="py-2.5 px-4 whitespace-nowrap">
         <span class="font-extrabold text-purple-700 text-sm">1:5.1 g/U</span>
         <span class="text-[11px] text-slate-500 font-mono ml-1.5">(WLS: 1:5.1)</span>
@@ -863,7 +863,7 @@
       <td class="py-2.5 px-4 whitespace-nowrap">
         <span class="font-extrabold text-emerald-700 text-sm">105–120 mg/dL</span>
         <span class="text-[11px] text-slate-500 font-mono ml-1.5">(opt mid: 112.0)</span>
-        <div class="text-[11px] text-slate-600 font-sans font-medium mt-0.5">Midpoint 95% CI: <span class="font-mono font-semibold text-slate-800">104.0 – 119.5 mg/dL</span></div>
+        <div class="text-[11px] text-slate-600 font-sans font-medium mt-0.5">Midpoint 95% CI: <span class="font-mono font-semibold text-slate-800">103.5 – 119.5 mg/dL</span></div>
       </td>
       <td class="py-2.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded text-[11px] font-sans bg-emerald-100 text-emerald-800 font-bold border border-emerald-300">✓ In 95% CI Range</span></td>
       <td class="py-2.5 px-4 font-sans text-slate-700 text-xs">Tracking residuals ε = BG − Target (N=5,613 pts across 46 days): 4th-pct drop q₀.₀₄ = -38.5 mg/dL, 1st-pct drop q₀.₀₁ = -58.0 mg/dL → ATTD safety floor 112 mg/dL • Kovatchev BGRI minimum 112 mg/dL (BGRI 3.08, Pred TIR 88.8%) across 46 days. Deadband width 15 mg/dL.</td>
@@ -989,11 +989,11 @@
   <!-- Client-side AGP Rendering & Interactive Re-run Logic -->
   <script>
     const agpLabels = ["00:00", "00:30", "01:00", "01:30", "02:00", "02:30", "03:00", "03:30", "04:00", "04:30", "05:00", "05:30", "06:00", "06:30", "07:00", "07:30", "08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "13:00", "13:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00", "21:30", "22:00", "22:30", "23:00", "23:30"];
-    const p10Data = [89.2, 73.6, 86.8, 103.0, 111.6, 113.0, 101.0, 91.4, 83.6, 96.7, 107.8, 108.0, 105.8, 106.0, 101.0, 99.5, 96.0, 89.3, 93.8, 108.8, 100.8, 100.4, 96.0, 97.6, 85.0, 88.3, 87.1, 84.0, 75.0, 80.0, 81.0, 76.0, 85.9, 89.2, 84.0, 81.9, 80.0, 84.8, 83.0, 92.0, 81.5, 80.5, 89.6, 81.9, 84.3, 76.8, 80.0, 83.5];
-    const p25Data = [112.0, 105.5, 110.0, 118.0, 125.5, 124.0, 114.0, 115.0, 116.0, 115.0, 118.0, 118.0, 122.0, 118.0, 111.0, 114.2, 112.5, 109.0, 115.0, 122.0, 117.0, 124.0, 122.0, 115.0, 99.0, 104.0, 107.0, 106.0, 101.0, 102.0, 106.0, 98.0, 108.0, 112.0, 109.0, 102.5, 106.8, 106.0, 104.5, 103.0, 99.0, 105.0, 106.0, 102.0, 100.0, 102.0, 100.0, 107.0];
-    const p50Data = [133.0, 134.0, 134.0, 137.0, 139.0, 138.0, 133.0, 130.0, 131.0, 133.0, 130.0, 131.0, 135.0, 130.0, 123.0, 133.0, 132.0, 126.5, 139.0, 139.0, 136.0, 153.0, 149.0, 139.0, 131.0, 126.0, 127.5, 138.5, 135.0, 141.5, 129.5, 126.5, 134.0, 144.0, 138.0, 137.0, 139.0, 130.0, 143.0, 138.0, 139.0, 129.0, 131.0, 135.0, 127.0, 130.0, 133.0, 131.5];
-    const p75Data = [157.5, 150.0, 154.0, 157.0, 161.0, 160.0, 149.8, 151.0, 153.5, 148.2, 142.0, 148.0, 152.0, 149.0, 145.0, 151.0, 153.5, 148.0, 158.0, 162.0, 177.0, 190.0, 184.0, 177.8, 162.0, 152.2, 168.0, 181.2, 180.0, 188.8, 183.2, 161.0, 156.2, 166.0, 166.0, 170.0, 174.0, 169.0, 179.0, 184.0, 175.0, 173.8, 154.5, 170.0, 167.0, 161.0, 165.0, 157.8];
-    const p90Data = [176.4, 168.4, 178.0, 177.2, 179.4, 181.0, 170.0, 182.6, 183.8, 183.3, 163.8, 162.6, 166.0, 168.4, 170.6, 178.5, 173.0, 171.7, 176.0, 188.2, 213.0, 224.2, 216.0, 205.1, 184.6, 190.0, 206.0, 221.4, 236.0, 217.0, 202.1, 185.3, 176.1, 181.4, 187.0, 205.0, 210.3, 222.4, 208.0, 213.0, 220.0, 214.5, 214.4, 200.3, 199.4, 188.2, 202.0, 191.0];
+    const p10Data = [89.2, 73.6, 86.8, 103.0, 111.6, 113.0, 101.0, 91.4, 83.6, 96.7, 107.8, 108.0, 105.8, 106.0, 101.0, 99.5, 96.0, 89.3, 93.8, 108.8, 100.8, 100.4, 96.0, 97.6, 85.0, 88.3, 87.1, 84.0, 75.0, 80.0, 81.0, 76.0, 85.5, 88.6, 84.0, 81.9, 80.0, 84.8, 83.0, 92.0, 81.5, 80.5, 89.6, 81.9, 84.3, 76.8, 80.0, 83.5];
+    const p25Data = [112.0, 105.5, 110.0, 118.0, 125.5, 124.0, 114.0, 115.0, 116.0, 115.0, 118.0, 118.0, 122.0, 118.0, 111.0, 114.2, 112.5, 109.0, 115.0, 122.0, 117.0, 124.0, 122.0, 115.0, 99.0, 104.0, 107.0, 106.0, 101.0, 102.0, 106.0, 97.0, 108.0, 112.0, 108.5, 102.5, 106.8, 106.0, 104.5, 103.0, 99.0, 105.0, 106.0, 102.0, 100.0, 102.0, 100.0, 107.0];
+    const p50Data = [133.0, 134.0, 134.0, 137.0, 139.0, 138.0, 133.0, 130.0, 131.0, 133.0, 130.0, 131.0, 135.0, 130.0, 123.0, 133.0, 132.0, 126.5, 139.0, 139.0, 136.0, 153.0, 149.0, 139.0, 131.0, 126.0, 127.5, 138.5, 135.0, 141.5, 129.5, 126.0, 131.0, 143.5, 138.0, 137.0, 139.0, 130.0, 143.0, 138.0, 139.0, 129.0, 131.0, 135.0, 127.0, 130.0, 133.0, 131.5];
+    const p75Data = [157.5, 150.0, 154.0, 157.0, 161.0, 160.0, 149.8, 151.0, 153.5, 148.2, 142.0, 148.0, 152.0, 149.0, 145.0, 151.0, 153.5, 148.0, 158.0, 162.0, 177.0, 190.0, 184.0, 177.8, 162.0, 152.2, 168.0, 181.2, 180.0, 188.8, 183.2, 161.0, 156.0, 165.2, 166.5, 170.0, 174.0, 169.0, 179.0, 184.0, 175.0, 173.8, 154.5, 170.0, 167.0, 161.0, 165.0, 157.8];
+    const p90Data = [176.4, 168.4, 178.0, 177.2, 179.4, 181.0, 170.0, 182.6, 183.8, 183.3, 163.8, 162.6, 166.0, 168.4, 170.6, 178.5, 173.0, 171.7, 176.0, 188.2, 213.0, 224.2, 216.0, 205.1, 184.6, 190.0, 206.0, 221.4, 236.0, 217.0, 202.1, 185.0, 176.0, 181.7, 187.0, 205.0, 210.3, 222.4, 208.0, 213.0, 220.0, 214.5, 214.4, 200.3, 199.4, 188.2, 202.0, 191.0];
 
     const ctx = document.getElementById('agpChart').getContext('2d');
     const agpChartInstance = new Chart(ctx, {
