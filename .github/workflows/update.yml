@@ -26,24 +26,41 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout Dashboard Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Checkout Canonical Solver Engine (NightscoutAdvisorKit)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: userseven8/NightscoutAdvisor
           path: vendor/NightscoutAdvisor
 
+      - name: Detect Swift Version
+        id: swift
+        run: |
+          SWIFT_VER="$(swift --version | head -n 1 | grep -oE 'Swift version [0-9]+\.[0-9]+(\.[0-9]+)?' | awk '{print $3}')"
+          echo "version=${SWIFT_VER:-unknown}" >> "$GITHUB_OUTPUT"
+
       - name: Cache Compiled NightscoutAdvisorKit CLI
-        uses: actions/cache@v4
+        id: cache-cli
+        uses: actions/cache@v6
         with:
           path: vendor/NightscoutAdvisor/Packages/NightscoutAdvisorKit/.build
-          key: advisor-cli-macos15-${{ hashFiles('vendor/NightscoutAdvisor/Packages/NightscoutAdvisorKit/Package.swift', 'vendor/NightscoutAdvisor/Packages/NightscoutAdvisorKit/Sources/**/*.swift') }}
+          key: advisor-cli-ubuntu-swift-${{ steps.swift.outputs.version }}-${{ hashFiles('vendor/NightscoutAdvisor/Packages/NightscoutAdvisorKit/Package.swift', 'vendor/NightscoutAdvisor/Packages/NightscoutAdvisorKit/Sources/**/*.swift') }}
           restore-keys: |
-            advisor-cli-macos15-
+            advisor-cli-ubuntu-swift-${{ steps.swift.outputs.version }}-
+
+      - name: Reuse Verified Cached CLI Binary
+        if: steps.cache-cli.outputs.cache-hit == 'true'
+        run: |
+          CLI_BIN="${{ github.workspace }}/vendor/NightscoutAdvisor/Packages/NightscoutAdvisorKit/.build/release/advisor-cli"
+          if [ -x "$CLI_BIN" ] && "$CLI_BIN" --help >/dev/null 2>&1; then
+            echo "ADVISOR_CLI_BIN=$CLI_BIN" >> "$GITHUB_ENV"
+            echo "Using cached advisor-cli binary at $CLI_BIN"
+          fi
 
       - name: Generate Analytics Dashboard via NightscoutAdvisorKit
         env:
@@ -69,7 +86,7 @@ jobs:
           rsync -a --exclude='.git' --exclude='.github' --exclude='vendor' --exclude='_site' ./ _site/
 
       - name: Upload GitHub Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: '_site'
 
@@ -78,8 +95,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     needs: build
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
